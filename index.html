@@ -1,0 +1,1034 @@
+<html lang="zh-CN"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>xianyu.cn</title>
+    <style>
+        /* ========== 全局重置 & 现代化风格 ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: linear-gradient(145deg, #f6f9fc 0%, #edf2f7 100%);
+            color: #1a2c3e;
+            line-height: 1.5;
+            padding: 24px 16px 48px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* ========== 顶部联系栏 ========== */
+        .contact-bar {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border-radius: 60px;
+            padding: 8px 24px;
+            margin-bottom: 32px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03), 0 1px 2px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .contact-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 6px 18px;
+            border-radius: 40px;
+            background: rgba(0, 0, 0, 0.03);
+            transition: all 0.2s ease;
+            font-weight: 500;
+        }
+
+        .contact-item i {
+            font-size: 1.2rem;
+        }
+
+        .contact-item.qq-contact {
+            background: #eef5ff;
+            color: #2d68c4;
+        }
+
+        .contact-item.wx-contact {
+            background: #e8f7ef;
+            color: #2b8c4a;
+        }
+
+        .contact-text {
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* ========== 主标题区 ========== */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #2c3e66, #1a4c7a);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #5b6e8c;
+            font-size: 0.95rem;
+            background: rgba(100, 108, 255, 0.08);
+            display: inline-block;
+            padding: 4px 16px;
+            border-radius: 40px;
+            backdrop-filter: blur(4px);
+        }
+
+        /* ========== 游戏网格 (手机一行两个) ========== */
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        @media (min-width: 640px) {
+            .games-grid {
+                gap: 20px;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .games-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 24px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .games-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 28px;
+            }
+        }
+
+        @media (min-width: 1440px) {
+            .games-grid {
+                grid-template-columns: repeat(5, 1fr);
+            }
+        }
+
+        @media (max-width: 380px) {
+            .games-grid {
+                gap: 12px;
+            }
+            .game-content {
+                padding: 12px;
+            }
+            .btn {
+                padding: 6px 8px;
+                font-size: 0.7rem;
+            }
+        }
+
+        /* 卡片设计 */
+        .game-card {
+            background: #ffffff;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px -8px rgba(0, 0, 0, 0.05), 0 0 0 1px rgba(0, 0, 0, 0.02);
+            transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .game-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 24px 36px -12px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(66, 153, 225, 0.2);
+        }
+
+        .game-header {
+            display: flex;
+            align-items: center;
+            padding: 16px 12px;
+            background: linear-gradient(105deg, #f8fafc 0%, #ffffff 100%);
+            border-bottom: 1px solid #eff3f8;
+        }
+
+        .game-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 18px;
+            overflow: hidden;
+            margin-right: 12px;
+            flex-shrink: 0;
+            background: #f1f5f9;
+            box-shadow: 0 6px 12px -4px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+
+        .game-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .game-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .game-info h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #0f2b3d;
+            margin-bottom: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .game-desc {
+            font-size: 0.7rem;
+            color: #6c86a3;
+            background: #f0f4fa;
+            display: inline-block;
+            /*padding: 2px 8px;*/
+            border-radius: 30px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 100%;
+        }
+
+        .game-content {
+            padding: 14px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .action-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 2px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 7px 10px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.75rem;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            background: #f0f2f5;
+            color: #2c3e4e;
+            flex: 1 0 auto;
+            white-space: nowrap;
+        }
+
+        .btn i {
+            font-size: 0.8rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(105deg, #2c6e9e, #1e4a76);
+            color: white;
+            box-shadow: 0 2px 6px rgba(0, 80, 120, 0.2);
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(105deg, #1f5a82, #153e60);
+            transform: scale(0.97);
+        }
+
+        .btn-success {
+            background: linear-gradient(105deg, #2b8c5e, #1f6c48);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #1e6b46;
+            transform: scale(0.97);
+        }
+
+        .empty-state {
+            background: #f8fafc;
+            border-radius: 48px;
+            padding: 6px 10px;
+            text-align: center;
+            font-size: 0.7rem;
+            color: #94a3b8;
+            width: 100%;
+        }
+
+        .download-section {
+            background: #f9fbfe;
+            border-radius: 20px;
+            padding: 10px 12px;
+            margin-top: 2px;
+            border: 1px solid #eef2f8;
+        }
+
+        .download-section h4 {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #1e3a5f;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .download-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-android, .btn-apple {
+            flex: 1;
+            border-radius: 34px;
+            font-weight: 600;
+            padding: 6px 10px;
+            text-align: center;
+            font-size: 0.7rem;
+        }
+
+        .btn-android {
+            background: #3c7a3e;
+            color: white;
+        }
+
+        .btn-apple {
+            background: #2d3748;
+            color: white;
+        }
+
+        /* QQ/礼包区域 */
+        .qq-section {
+            background: #fefce8;
+            border-radius: 20px;
+            padding: 10px 12px;
+            border-left: 4px solid #facc15;
+        }
+
+        .qq-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .qq-header h4 {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #b45309;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .gift-btn {
+            background: #f97316;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .gift-btn:hover {
+            background: #ea580c;
+            transform: scale(0.96);
+        }
+
+        /* 兑换码按钮样式 */
+        .exchange-btn {
+            background: #8b5cf6;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            width: 100%;
+            justify-content: center;
+            margin-top: 8px;
+        }
+
+        .exchange-btn:hover {
+            background: #7c3aed;
+            transform: scale(0.96);
+        }
+
+        .qq-info {
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #92400e;
+            word-break: break-word;
+            background: rgba(255,237,186,0.6);
+            padding: 4px 10px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+
+        .game-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 4px;
+        }
+        .meta-badge {
+            background: #eef2ff;
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-size: 0.65rem;
+            color: #334155;
+        }
+
+        /* ========== 弹窗样式 ========== */
+        .gift-modal, .regcode-modal, .exchange-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 25, 45, 0.85);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .gift-content, .regcode-content, .exchange-content {
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 36px;
+            width: 95%;
+            max-width: 550px;
+            max-height: 85vh;
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.3);
+            animation: modalFadeIn 0.25s ease;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.4);
+        }
+
+        .gift-header {
+            padding: 18px 24px;
+            background: linear-gradient(115deg, #1f3b4c, #1f4e6e);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .gift-header h3 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .close-modal {
+            background: rgba(255,255,255,0.15);
+            border: none;
+            width: 38px;
+            height: 38px;
+            border-radius: 60px;
+            font-size: 1.8rem;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .gift-body {
+            padding: 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-y: auto;
+        }
+
+        .exchange-list {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .exchange-item {
+            background: #f8fafc;
+            border-radius: 60px;
+            padding: 12px 16px;
+            text-align: center;
+            font-family: monospace;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #1e4a76;
+            border: 1px solid #e2e8f0;
+            cursor: pointer;
+            transition: all 0.2s;
+            word-break: break-all;
+        }
+
+        .exchange-item:hover {
+            background: #eef2ff;
+            border-color: #8b5cf6;
+            transform: scale(1.01);
+        }
+
+        .exchange-note {
+            margin-top: 16px;
+            font-size: 0.7rem;
+            color: #6c86a3;
+            text-align: center;
+        }
+
+        .gift-image-container {
+            width: 100%;
+            background: #f3f6fc;
+            border-radius: 28px;
+            padding: 20px;
+            text-align: center;
+            overflow-y: auto;
+            max-height: 55vh;
+        }
+
+        .gift-image {
+            max-width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 12px 24px -8px rgba(0,0,0,0.2);
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .image-actions {
+            display: flex;
+            gap: 16px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .image-action-btn {
+            background: #1e4a76;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 60px;
+            color: white;
+            font-weight: 600;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .image-action-btn.download {
+            background: #2b6e47;
+        }
+
+        .gift-note {
+            margin-top: 12px;
+            font-size: 0.75rem;
+            color: #5b6e8c;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.96) translateY(10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        @keyframes slideOut {
+            from { transform: translateX(0); opacity: 1; }
+            to { transform: translateX(100%); opacity: 0; }
+        }
+
+        .image-loading {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+        }
+
+        @media (max-width: 480px) {
+            .game-header {
+                padding: 12px 10px;
+            }
+            .game-icon {
+                width: 44px;
+                height: 44px;
+            }
+            .game-info h3 {
+                font-size: 0.9rem;
+            }
+            .btn {
+                padding: 5px 8px;
+                font-size: 0.65rem;
+            }
+            .exchange-item {
+                font-size: 0.75rem;
+                padding: 10px 12px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+<div class="container">
+    <div class="contact-bar">
+        <div class="contact-info">
+                        <div class="contact-item qq-contact">
+                <i class="fab fa-qq"></i>
+                <span class="contact-text">QQ群：626619931</span>
+            </div>
+                                    <div class="contact-item wx-contact">
+                <i class="fab fa-weixin"></i>
+                <span class="contact-text">微信号：wuchangjian963</span>
+            </div>
+                    </div>
+    </div>
+
+    <div class="header">
+        <h1>🎮 xianyu66.edgeone.app</h1>
+        <!--<p>游戏兑换码 · 礼包图鉴 · 一手资讯</p>-->
+    </div>
+
+    <div id="games-container" class="games-grid">
+                                <div class="game-card" data-id="6577">
+                <div class="game-header">
+                    <div class="game-icon">
+                        <img src="https://youxi5.cn/assets/images/upload/6be27382b3af4eb12853caf91ec7bb0d.png" alt="巅峰版16圣" onerror="this.src='data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%238aa0b0'%3E%3Cpath d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 4c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm0 13c-2.33 0-4.31-1.46-5.11-3.5h10.22c-.8 2.04-2.78 3.5-5.11 3.5z'/%3E%3C/svg%3E'">
+                    </div>
+                    <div class="game-info">
+                        <h3>巅峰版16圣</h3>
+                        <div class="game-desc">邀请码8866</div>
+                    </div>
+                </div>
+                
+                <div class="game-content">
+                    <div class="game-meta">
+                                                <span class="meta-badge"><i class="far fa-calendar-alt"></i> 开服 内测 上阵武将开启8000关  邮件海量资源爽不停</span>
+                                                                        <span class="meta-badge"><i class="far fa-bell"></i> xianyu66.edgeone.app  点注册 下载 邀请码8866 </span>
+                                            </div>
+
+                    <div class="action-buttons">
+                                                                        <a href="https://xy4.dbjdds.com/#/register?code=111111" target="_blank" class="btn btn-primary">
+                            <i class="fas fa-user-plus"></i> 注册
+                        </a>
+                                                                                            </div>
+                    
+                                        <div class="download-section">
+                        <h4><i class="fas fa-download"></i> 游戏下载</h4>
+                        <div class="download-buttons">
+                                                        <a href="https://df.ququ.im/DFXY.html" target="_blank" class="btn btn-android"><i class="fab fa-android"></i> 安卓</a>
+                                                                                    <a href="https://df.ququ.im/DFXY.html" target="_blank" class="btn btn-apple"><i class="fab fa-apple"></i> 苹果</a>
+                                                    </div>
+                                                <div class="qq-info" style="margin-top: 8px; background:#eef2ff;">📢 安卓是新包 苹果不行等通知</div>
+                                            </div>
+                                        
+                                        <div class="qq-section">
+                        <div class="qq-header">
+                                                        <h4><i class="fab fa-"></i> QQ群626619931</h4>
+                                                                                    <button class="gift-btn" onclick="showGiftCode('巅峰版16圣', 'https://youxi5.cn/assets/images/upload/20dcb27b2e2bff838dcf2e4421787fdf.png')">
+                                <i class="fas fa-gift"></i> 礼包图
+                            </button>
+                                                    </div>
+                        <!---->
+                        <!--<div class="qq-info"><i class="fab fa-qq"></i> 597562064</div>-->
+                        <!---->
+                        
+                        <!-- 新增兑换码按钮，位于礼包按钮下方 -->
+                                            </div>
+                                    </div>
+            </div>
+                        <div class="game-card" data-id="6547">
+                <div class="game-header">
+                    <div class="game-icon">
+                        <img src="https://youxi5.cn/assets/images/upload/d4a0d866ac6de2e540512aed599ae6df.png" alt="完美版16圣" onerror="this.src='data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%238aa0b0'%3E%3Cpath d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 4c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm0 13c-2.33 0-4.31-1.46-5.11-3.5h10.22c-.8 2.04-2.78 3.5-5.11 3.5z'/%3E%3C/svg%3E'">
+                    </div>
+                    <div class="game-info">
+                        <h3>完美版16圣</h3>
+                        <div class="game-desc">通道码333444</div>
+                    </div>
+                </div>
+                
+                <div class="game-content">
+                    <div class="game-meta">
+                                                <span class="meta-badge"><i class="far fa-calendar-alt"></i> 开服 22区 5月15日17点 </span>
+                                                                        <span class="meta-badge"><i class="far fa-bell"></i> 下载后注册 通道码333444  点充值兑换 </span>
+                                            </div>
+
+                    <div class="action-buttons">
+                                                                                                <a href="http://43.248.172.210/player" target="_blank" class="btn btn-success">
+                            <i class="fas fa-coins"></i> 充值
+                        </a>
+                                                                    </div>
+                    
+                                        <div class="download-section">
+                        <h4><i class="fas fa-download"></i> 游戏下载</h4>
+                        <div class="download-buttons">
+                                                        <a href="https://gp.a0o.uk/DBwX" target="_blank" class="btn btn-android"><i class="fab fa-android"></i> 安卓</a>
+                                                                                    <a href="https://gp.a0o.uk/3fw6" target="_blank" class="btn btn-apple"><i class="fab fa-apple"></i> 苹果</a>
+                                                    </div>
+                                            </div>
+                                        
+                                        <div class="qq-section">
+                        <div class="qq-header">
+                                                        <h4><i class="fab fa-"></i> QQ群626619931</h4>
+                                                                                    <button class="gift-btn" onclick="showGiftCode('完美版16圣', 'https://youxi5.cn/assets/images/upload/b6a55397a005e6277bf499c3e343fa42.png')">
+                                <i class="fas fa-gift"></i> 礼包图
+                            </button>
+                                                    </div>
+                        <!---->
+                        <!--<div class="qq-info"><i class="fab fa-qq"></i> 1032229899</div>-->
+                        <!---->
+                        
+                        <!-- 新增兑换码按钮，位于礼包按钮下方 -->
+                                            </div>
+                                    </div>
+            </div>
+                        <div class="game-card" data-id="6548">
+                <div class="game-header">
+                    <div class="game-icon">
+                        <img src="https://youxi5.cn/assets/images/upload/b316be072f4934d75ab7dd12b6cbd7ac.png" alt="真咸鱼无双" onerror="this.src='data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%238aa0b0'%3E%3Cpath d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 4c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm0 13c-2.33 0-4.31-1.46-5.11-3.5h10.22c-.8 2.04-2.78 3.5-5.11 3.5z'/%3E%3C/svg%3E'">
+                    </div>
+                    <div class="game-info">
+                        <h3>真咸鱼无双</h3>
+                        <div class="game-desc"></div>
+                    </div>
+                </div>
+                
+                <div class="game-content">
+                    <div class="game-meta">
+                                                                    </div>
+
+                    <div class="action-buttons">
+                                                                        <a href="http://8.153.67.197:8312/mobile/Downfile/index?gid=1&pid=2387&template=1" target="_blank" class="btn btn-primary">
+                            <i class="fas fa-user-plus"></i> 注册
+                        </a>
+                                                                        <a href="http://8.153.67.197:8199/?uid=11849&amp;server_id=1" target="_blank" class="btn btn-success">
+                            <i class="fas fa-coins"></i> 充值
+                        </a>
+                                                                    </div>
+                    
+                                        <div class="download-section">
+                        <h4><i class="fas fa-download"></i> 游戏下载</h4>
+                        <div class="download-buttons">
+                                                        <a href="https://g.vipc.top/6Oh8" target="_blank" class="btn btn-android"><i class="fab fa-android"></i> 安卓</a>
+                                                                                    <a href="https://20cdn.xyz/TXSp" target="_blank" class="btn btn-apple"><i class="fab fa-apple"></i> 苹果</a>
+                                                    </div>
+                                            </div>
+                                        
+                                        <div class="qq-section">
+                        <div class="qq-header">
+                                                        <h4><i class="fab fa-"></i> QQ群626619931</h4>
+                                                                                    <button class="gift-btn" onclick="showGiftCode('真咸鱼无双', 'https://youxi5.cn/assets/images/upload/443c5dd46f53a0358b7bab104a605fdb.png')">
+                                <i class="fas fa-gift"></i> 礼包图
+                            </button>
+                                                    </div>
+                        <!---->
+                        <!--<div class="qq-info"><i class="fab fa-qq"></i> 1038411481</div>-->
+                        <!---->
+                        
+                        <!-- 新增兑换码按钮，位于礼包按钮下方 -->
+                                            </div>
+                                    </div>
+		
+            </div>
+	 <div class="game-card" data-id="6548">
+                <div class="game-header">
+                    <div class="game-icon">
+                        <img src="https://youxi5.cn/assets/images/upload/b316be072f4934d75ab7dd12b6cbd7ac.png" alt="真咸鱼无双" onerror="this.src='data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%238aa0b0'%3E%3Cpath d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 4c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm0 13c-2.33 0-4.31-1.46-5.11-3.5h10.22c-.8 2.04-2.78 3.5-5.11 3.5z'/%3E%3C/svg%3E'">
+                    </div>
+                    <div class="game-info">
+                        <h3>咸鱼国际</h3>
+                        <div class="game-desc"></div>
+                    </div>
+                </div>
+                
+                <div class="game-content">
+                    <div class="game-meta">
+                                                                    </div>
+
+                    <div class="action-buttons">
+                                                                        <a href="http://8.154.28.75:8441/mobile/Downfile/index?gid=3&pid=4996" target="_blank" class="btn btn-primary">
+                            <i class="fas fa-user-plus"></i> 注册
+                        </a>
+                                                                        <a href="http://8.154.28.75:8440" target="_blank" class="btn btn-success">
+                            <i class="fas fa-coins"></i> 充值
+                        </a>
+                                                                    </div>
+            
+                                        
+                                        <div class="qq-section">
+                        <div class="qq-header">
+                                                        <h4><i class="fab fa-"></i> QQ群626619931</h4>
+                                                                                    <button class="gift-btn" onclick="showGiftCode('咸鱼国际', 'http://8.154.28.75:8440/images/detail.png')">
+                                <i class="fas fa-gift"></i> 礼包图
+                            </button>
+                                                    </div>
+                        <!---->
+                        <!--<div class="qq-info"><i class="fab fa-qq"></i> 1038411481</div>-->
+                        <!---->
+                        
+                        <!-- 新增兑换码按钮，位于礼包按钮下方 -->
+                                            </div>
+                                    </div>
+            </div>
+
+                                                </div>
+		
+</div>
+
+<!-- 礼包码弹窗 -->
+<div id="giftModal" class="gift-modal">
+    <div class="gift-content">
+        <div class="gift-header">
+            <h3 id="giftGameName">游戏礼包码</h3>
+            <button class="close-modal" onclick="closeGiftModal()">×</button>
+        </div>
+        <div class="gift-body">
+            <div id="imageLoading" class="image-loading" style="display: none;">
+                <i class="fas fa-spinner fa-spin"></i>
+                <p>加载礼包图片中...</p>
+            </div>
+            <div class="gift-image-container">
+                <img id="giftImage" class="gift-image" src="data:image/svg+xml,%3Csvg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;300&quot; height=&quot;200&quot; viewBox=&quot;0 0 300 200&quot;%3E%3Crect width=&quot;300&quot; height=&quot;200&quot; fill=&quot;%23f0f2f5&quot;/%3E%3Ctext x=&quot;150&quot; y=&quot;110&quot; font-family=&quot;sans-serif&quot; font-size=&quot;16&quot; fill=&quot;%23888&quot; text-anchor=&quot;middle&quot;%3E图片加载失败%3C/text%3E%3C/svg%3E" alt="礼包码" onload="hideLoading()" onerror="handleImageError()" style="display: block;">
+            </div>
+            <div class="image-actions">
+                <button class="image-action-btn" onclick="zoomImage()" id="zoomBtn"><i class="fas fa-search-plus"></i> 放大查看</button>
+                <button class="image-action-btn download" onclick="downloadImage()"><i class="fas fa-download"></i> 下载图片</button>
+                <button class="image-action-btn" onclick="saveToPhotos()"><i class="fas fa-mobile-alt"></i> 保存到相册</button>
+            </div>
+            <div class="gift-note"><i class="fas fa-lightbulb"></i> 提示：点击图片可缩放，长按保存</div>
+        </div>
+    </div>
+</div>
+
+<!-- 兑换码弹窗（动态复用） -->
+<div id="exchangeModal" class="exchange-modal">
+    <div class="exchange-content">
+        <div class="gift-header">
+            <h3 id="exchangeGameName">兑换码列表</h3>
+            <button class="close-modal" onclick="closeExchangeModal()">×</button>
+        </div>
+        <div class="gift-body">
+            <div id="exchangeListContainer" class="exchange-list">
+                <!-- 动态生成兑换码列表 -->
+            </div>
+            <div class="exchange-note">
+                <i class="fas fa-mouse-pointer"></i> 点击任意兑换码即可复制
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ========== 礼包弹窗功能 ==========
+    let isImageZoomed = false;
+    let currentImageUrl = '';
+
+    function showGiftCode(gameName, imageUrl) {
+        const modal = document.getElementById('giftModal');
+        document.getElementById('giftGameName').innerText = gameName + ' · 礼包码';
+        currentImageUrl = imageUrl;
+        const loading = document.getElementById('imageLoading');
+        const img = document.getElementById('giftImage');
+        loading.style.display = 'flex';
+        img.style.display = 'none';
+        img.classList.remove('zoomed');
+        document.getElementById('zoomBtn').innerHTML = '<i class="fas fa-search-plus"></i> 放大查看';
+        isImageZoomed = false;
+        const preload = new Image();
+        preload.onload = () => {
+            img.src = imageUrl;
+            setTimeout(() => {
+                const container = document.querySelector('.gift-image-container');
+                if(container) container.scrollTop = 0;
+            }, 50);
+        };
+        preload.onerror = handleImageError;
+        preload.src = imageUrl;
+        modal.style.display = 'flex';
+        document.body.classList.add('modal-open');
+        modal.onclick = (e) => { if(e.target === modal) closeGiftModal(); };
+        document.addEventListener('keydown', (e) => { if(e.key === 'Escape') closeGiftModal(); });
+    }
+
+    function hideLoading() {
+        document.getElementById('imageLoading').style.display = 'none';
+        document.getElementById('giftImage').style.display = 'block';
+    }
+
+    function handleImageError() {
+        document.getElementById('imageLoading').style.display = 'none';
+        const img = document.getElementById('giftImage');
+        img.style.display = 'block';
+        img.src = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="300" height="200" viewBox="0 0 300 200"%3E%3Crect width="300" height="200" fill="%23f0f2f5"/%3E%3Ctext x="150" y="110" font-family="sans-serif" font-size="16" fill="%23888" text-anchor="middle"%3E图片加载失败%3C/text%3E%3C/svg%3E';
+    }
+
+    function zoomImage() {
+        const img = document.getElementById('giftImage');
+        const btn = document.getElementById('zoomBtn');
+        if(isImageZoomed) {
+            img.style.transform = 'scale(1)';
+            btn.innerHTML = '<i class="fas fa-search-plus"></i> 放大查看';
+        } else {
+            img.style.transform = 'scale(1.8)';
+            btn.innerHTML = '<i class="fas fa-search-minus"></i> 缩小';
+        }
+        isImageZoomed = !isImageZoomed;
+    }
+
+    function downloadImage() {
+        if(currentImageUrl) {
+            let a = document.createElement('a');
+            a.href = currentImageUrl;
+            a.download = 'gift_'+Date.now()+'.png';
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+        }
+    }
+
+    function saveToPhotos() {
+        if(/iPhone|iPad|Android/i.test(navigator.userAgent)) alert('长按图片并选择“保存图片”即可');
+        else downloadImage();
+    }
+
+    function closeGiftModal() {
+        document.getElementById('giftModal').style.display = 'none';
+        document.body.classList.remove('modal-open');
+        isImageZoomed = false;
+        currentImageUrl = '';
+    }
+
+    // ========== 兑换码弹窗功能 ==========
+    let currentExchangeModal = null;
+
+    function showExchangeCodes(gameName, duihuanStr) {
+        // 解析兑换码字符串（以英文逗号分割，支持中英文逗号混合？统一按英文逗号分割并过滤空项）
+        let codes = duihuanStr.split(',').map(code => code.trim()).filter(code => code !== '');
+        if (codes.length === 0) {
+            showToast('暂无可用兑换码');
+            return;
+        }
+        
+        const modal = document.getElementById('exchangeModal');
+        document.getElementById('exchangeGameName').innerText = gameName + ' · 兑换码';
+        
+        const container = document.getElementById('exchangeListContainer');
+        container.innerHTML = '';
+        codes.forEach(code => {
+            const codeDiv = document.createElement('div');
+            codeDiv.className = 'exchange-item';
+            codeDiv.innerText = code;
+            codeDiv.onclick = (function(c) {
+                return function() { copyToClipboard(c); };
+            })(code);
+            container.appendChild(codeDiv);
+        });
+        
+        modal.style.display = 'flex';
+        document.body.classList.add('modal-open');
+        modal.onclick = (e) => { if(e.target === modal) closeExchangeModal(); };
+        document.addEventListener('keydown', (e) => { if(e.key === 'Escape') closeExchangeModal(); });
+    }
+
+    function closeExchangeModal() {
+        const modal = document.getElementById('exchangeModal');
+        modal.style.display = 'none';
+        document.body.classList.remove('modal-open');
+    }
+
+    // 复制到剪贴板并提示
+    function copyToClipboard(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(text).then(() => {
+                showToast('复制成功：' + text);
+            }).catch(() => {
+                fallbackCopy(text);
+            });
+        } else {
+            fallbackCopy(text);
+        }
+    }
+
+    function fallbackCopy(text) {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+        showToast('复制成功：' + text);
+    }
+
+    function showToast(message) {
+        const toast = document.createElement('div');
+        toast.style.cssText = 'position:fixed; bottom:30px; left:50%; transform:translateX(-50%); background:#1e293b; color:white; padding:8px 16px; border-radius:40px; z-index:9999; font-size:0.8rem; animation:slideIn 0.2s ease; white-space:nowrap;';
+        toast.innerText = message;
+        document.body.appendChild(toast);
+        setTimeout(() => {
+            toast.style.animation = 'slideOut 0.2s ease';
+            setTimeout(() => toast.remove(), 200);
+        }, 1500);
+    }
+
+    // 图片加载容错
+    document.querySelectorAll('.game-icon img').forEach(img => {
+        img.addEventListener('error', function() {
+            this.src = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%238aa0b0"%3E%3Cpath d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 4c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm0 13c-2.33 0-4.31-1.46-5.11-3.5h10.22c-.8 2.04-2.78 3.5-5.11 3.5z"/%3E%3C/svg%3E';
+        });
+    });
+</script>
+
+</body></html>
